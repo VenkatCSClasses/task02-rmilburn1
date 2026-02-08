@@ -1,0 +1,139 @@
+# BankAccountTest Tests:
+
+# Please follow this file to construct tests for each function
+
+getBalanceTest:
+# input = balance within a valid BankAccount instance containing email "a@b.com"
+  - name: "Valid balance, middle case"
+    input: "200"
+    output: "200"
+  - name: "Valid balance, edge case"
+    input: "0"
+    output: "0"
+  - name: "Valid balance, middle case"
+    input: "200.00"
+    output: "200"
+  - name: "Valid balance, edge case"
+    input: "0.00"
+    output: "0"
+
+withdrawTest:
+# input = amount to be withdrawn from a valid BankAccount instance containing email "a@b.com" and starting balance 200
+# output = the remaining balance of the BankAccount instance after the withdrawal, or an error due to insufficient funds
+  - name: "Valid middle case"
+    input: "100"
+    output: "100"
+  - name: "Invalid middle case"
+    input: "300"
+    output: "throws InsufficientFundsException"
+  - name: "Border case: positive and less than balance"
+    input: "0.01"
+    output: "99.99"
+  - name: "Middle case: positive and less than balance"
+    input: "10"
+    output: "89.99"
+  - name: "Border case: all funds withdrawn"
+    input: "89.99"
+    output: "0"
+
+isEmailValidTest:
+# input: a string representing an email
+# output: boolean representing whether or not the email is valid
+  - name: "Valid case"
+    input: "a@b.com"
+    output: "True"
+  - name: "Invalid case, special character"
+    input: "!a@b.com"
+    output: "False"
+  - name: "Invalid case, repeated special character"
+    input: "a..b@c.com"
+    output: "False"
+  - name: "Invalid case, domain too short"
+    input: "a@b.c"
+    output: "False"
+  - name: "Invalid case, two @ symbols"
+    input: "a@b@c.com"
+    output: "False"
+  - name: "Invalid case, space"
+    input: "a b@c.com"
+    output: "False"
+  - name: "Invalid case, no domain"
+    input: "a@"
+    output: "False"
+  - name: "Invalid case, no prefix"
+    input: "@b.com"
+    output: "False"  
+
+constructorTest:
+# Create a BankAccount instance with email "a@b.com" and balance 200
+# input: an expected return value from a get method within the BankAccount class
+# output: boolean representing whether the value of a get method within the BankAccount class matched the input
+  - name: "Email"
+    input: "a@b.com"
+    output: "True"
+  - name: "Balance"
+    input: "200"
+    output: "True"
+  - name: "Balance, False"
+    input: "100"
+    output: "False"
+
+isAmountValidTest:
+# input: a double value representing money
+# output: boolean representing whether the input is a valid monetary value (non-negative, no more than 2 decimals)
+  - name: "Valid"
+    input: "200"
+    output: "True"
+  - name: "Negative"
+    input: "-1"
+    output: "False"
+  - name: "Negative, decimals"
+    input: "-0.05"
+    output: "False"
+  - name: "Too many decimals"
+    input: "0.055"
+    output: "False"
+  - name: "Many zeroes, acceptable"
+    input: "1.00000"
+    output: "True"
+
+depositTest:
+# Create a BankAccount instance with a balance of 100
+# input: a double representing a monetary amount to be deposited
+# output: expected account balance after the input has been deposited 
+  - name: "Valid"
+    input: "100"
+    output: "200"
+  - name: "Invalid"
+    input: "100"
+    output: "50"
+  - name: "Valid, decimal"
+    input: "5.50"
+    output: "305.5"
+  - name: "Invalid input"
+    input: "-5"
+    output: "throws Exception due to invalid input"
+  - name: "Invalid input"
+    input: "0.001"
+    output: "throws Exception due to invalid input"
+
+
+transferTest:
+# Create two BankAccount instances with balances of 100 per account
+# input: amount to transfer from account 1 to account 2
+# output: expected values of accounts 1 and 2
+  - name: "Valid"
+    input: "10"
+    output: "90, 110"
+  - name: "Valid, decimal"
+    input: "0.50"
+    output: "89.50, 110.50"
+  - name: "Invalid"
+    input: "1000"
+    output: "throws InsufficientFundsException"
+  - name: "Invalid, negative"
+    input: "-5"
+    output: "throws Exception due to invalid input"
+  - name: "Valid"
+    input: "0.01"
+    output: "89.49, 110.51"
